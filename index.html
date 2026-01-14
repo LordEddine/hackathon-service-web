@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon 40H - Collège de Maisonneuve</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Hackathon 24H Web Services Avancés au Collège de Maisonneuve. Relevez le défi!">
+</head>
+<body>
+    <div class="background-globale"></div>
+    
+    <!-- Badge En Direct -->
+    <div class="live-badge" id="live-badge" style="display: none;">
+        <span class="pulse-dot"></span>
+        <span>EN DIRECT</span>
+        <span class="badge-date">14-15 Jan 2026</span>
+    </div>
+    
+    <nav class="navbar">
+        <div class="logo">Hackathon<span>40H</span></div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#info">Infos</a></li>
+            <li><a href="#sujets">Sujets</a></li>
+            <li><a href="#horaire">Horaire</a></li>
+            <li><a href="#inscription" class="btn-primary">S'inscrire</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <header id="accueil" class="hero">
+        <div class="hero-particles"></div>
+        <div class="container">
+            <div class="hero-badge fade-in">🏆 Hackathon 2026</div>
+            <h1 class="fade-in delay-1">
+                <span class="hero-subtitle">Web Services</span>
+                <span class="gradient-text hero-main">Avancés</span>
+            </h1>
+            <h2 class="fade-in delay-2"><span class="highlight-box">Collège de Maisonneuve</span></h2>
+            <div class="hero-stats fade-in delay-2">
+                <div class="stat-item">
+                    <span class="stat-number">40H</span>
+                    <span class="stat-label">de code intensif</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">défis innovants</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">équipes</span>
+                </div>
+            </div>
+            <div class="timer-container fade-in delay-3">
+                <p><span class="timer-icon">⏱</span> Début du hackathon dans :</p>
+                <div id="countdown" class="countdown">
+                    <div class="time-box"><span id="hours">24</span><small>Heures</small></div>
+                    <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+                    <div class="time-box"><span id="seconds">00</span><small>Secondes</small></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="info" class="info-section">
+        <div class="container">
+            <h2 class="section-title">Informations Générales</h2>
+            <div class="info-grid">
+                <div class="card glass">
+                    <h3>🎯 Objectifs</h3>
+                    <ul>
+                        <li>Architecture BDD complexe</li>
+                        <li>API RESTful sécurisée</li>
+                        <li>Auth & Rôles (JWT)</li>
+                        <li>UI Réactive & UX soignée</li>
+                    </ul>
+                </div>
+                <div class="card glass">
+                    <h3>🛠 Stack Technique</h3>
+                    <div class="tech-tags">
+                        <span>Node.js</span>
+                        <span>Express</span>
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>Prisma</span>
+                        <span>PostgreSQL (Neon)</span>
+                        <span>JWT</span>
+                    </div>
+                </div>
+                <div class="card glass">
+                    <h3>📦 Livrables</h3>
+                    <ul>
+                        <li>Code source Git</li>
+                        <li>README complet</li>
+                        <li>Seed Base de données</li>
+                        
+                    </ul>
+                </div>
+                <div class="card glass resource-card">
+                    <h3>📚 Ressources</h3>
+                    <p class="resource-desc">Besoin de réviser avant le hackathon ?</p>
+                    <a href="https://lordeddine.github.io/cours-service-web/" target="_blank" class="revision-link">
+                        📖 Accéder aux révisions du cours
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Avertissement IA -->
+            <div class="ai-notice glass">
+                <div class="ai-notice-header">
+                    <span class="ai-icon">🤖</span>
+                    <h3>Utilisation de l'Intelligence Artificielle</h3>
+                </div>
+                <div class="ai-notice-content">
+                    <div class="ai-allowed">
+                        <span class="status-icon">✅</span>
+                        <div>
+                            <strong>Autorisé :</strong>
+                            <p>Demander de l'aide sur des méthodes, des concepts ou des façons de faire (ChatGPT, Claude, etc.)</p>
+                        </div>
+                    </div>
+                    <div class="ai-forbidden">
+                        <span class="status-icon">⛔</span>
+                        <div>
+                            <strong>Strictement interdit :</strong>
+                            <p>Génération de code de A à Z avec GitHub Copilot, Cursor, ou tout autre assistant de code intégré à l'éditeur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sujets" class="subjects-section">
+        <div class="container">
+            <h2 class="section-title">Les 3 Défis</h2>
+            <p class="section-subtitle">Choisissez votre sujet et changez le monde (ou presque).</p>
+            
+            <div class="subjects-grid">
+                <!-- Sujet 1 -->
+                <article class="subject-card glass green-theme">
+                    <div class="card-content">
+                        <div class="icon">🚗</div>
+                        <h3>GreenCommute</h3>
+                        <p class="subject-desc">Plateforme de covoiturage écologique. Calculez l'impact CO2, gérez les réservations et créez une communauté engagée.</p>
+                        <ul class="features-list">
+                            <li>Calcul emprunte carbone</li>
+                            <li>Gestion véhicules & trajets</li>
+                            <li>Système de réservation</li>
+                        </ul>
+                        <a href="greencommute.html" class="btn-text">Voir les détails →</a>
+                    </div>
+                </article>
+
+                <!-- Sujet 2 -->
+                <article class="subject-card glass mind-theme">
+                    <div class="card-content">
+                        <div class="icon">🧠</div>
+                        <h3>MindHarbor</h3>
+                        <p class="subject-desc">Soutien en santé mentale. Journal de bien-être, suivi d'humeur, groupes de soutien et ressources d'aide.</p>
+                        <ul class="features-list">
+                            <li>Journal de bien-être</li>
+                            <li>Analyse de tendances</li>
+                            <li>Groupes de soutien</li>
+                        </ul>
+                        <a href="mindharbor.html" class="btn-text">Voir les détails →</a>
+                    </div>
+                </article>
+
+                <!-- Sujet 3 -->
+                <article class="subject-card glass learn-theme">
+                    <div class="card-content">
+                        <div class="icon">📚</div>
+                        <h3>LearnHub</h3>
+                        <p class="subject-desc">Apprentissage collaboratif. Créez des parcours, suivez des cours, et devenez mentor pour les autres.</p>
+                        <ul class="features-list">
+                            <li>Création de parcours</li>
+                            <li>Quiz & Exercices</li>
+                            <li>Système de mentorat</li>
+                        </ul>
+                        <a href="learnhub.html" class="btn-text">Voir les détails →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="bareme" class="bareme-section">
+        <div class="container">
+            <h2 class="section-title">Barème d'Évaluation</h2>
+            <p class="section-subtitle">Critères de notation sur 100 points</p>
+            
+            <div class="bareme-grid">
+                <div class="bareme-card glass">
+                    <div class="bareme-header">
+                        <span class="bareme-icon">🗄️</span>
+                        <span class="bareme-points">25 pts</span>
+                    </div>
+                    <h3>Base de Données</h3>
+                    <ul class="bareme-list">
+                        <li>Schéma relationnel cohérent</li>
+                        <li>Relations & Contraintes</li>
+                        <li>Seed de données</li>
+                        <li>Migrations Prisma</li>
+                    </ul>
+                    <div class="bareme-bar" style="--progress: 25%;"></div>
+                </div>
+
+                <div class="bareme-card glass">
+                    <div class="bareme-header">
+                        <span class="bareme-icon">⚡</span>
+                        <span class="bareme-points">30 pts</span>
+                    </div>
+                    <h3>API Backend</h3>
+                    <ul class="bareme-list">
+                        <li>Routes RESTful complètes</li>
+                        <li>Authentification JWT</li>
+                        <li>Gestion des rôles</li>
+                        <li>Validation des données</li>
+                        <li>Gestion d'erreurs</li>
+                    </ul>
+                    <div class="bareme-bar" style="--progress: 30%;"></div>
+                </div>
+
+                <div class="bareme-card glass">
+                    <div class="bareme-header">
+                        <span class="bareme-icon">🎨</span>
+                        <span class="bareme-points">25 pts</span>
+                    </div>
+                    <h3>Frontend</h3>
+                    <ul class="bareme-list">
+                        <li>Interface utilisateur soignée</li>
+                        <li>Composants React</li>
+                        <li>Responsive design</li>
+                        <li>Intégration API</li>
+                    </ul>
+                    <div class="bareme-bar" style="--progress: 25%;"></div>
+                </div>
+
+                <div class="bareme-card glass">
+                    <div class="bareme-header">
+                        <span class="bareme-icon">📋</span>
+                        <span class="bareme-points">20 pts</span>
+                    </div>
+                    <h3>Qualité & Documentation</h3>
+                    <ul class="bareme-list">
+                        <li>README complet</li>
+                        <li>Code propre & commenté</li>
+                        <li>Structure du projet</li>
+                        <li>Instructions d'installation</li>
+                    </ul>
+                    <div class="bareme-bar" style="--progress: 20%;"></div>
+                </div>
+            </div>
+
+            <div class="bareme-total glass">
+                <span class="total-label">Total</span>
+                <span class="total-points">100 points</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="horaire" class="schedule-section">
+        <div class="container">
+            <h2 class="section-title">Déroulement (40h)</h2>
+            <p class="section-subtitle">Du 14 janvier 08:00 au 15 janvier 23:59</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time">8h - 11h</div>
+                    <div class="content">
+                        <h3>Conception & Planification</h3>
+                        <p>Schéma BDD, Architecture API, Wireframes. Planifiez avant de coder !</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">11h - 13h</div>
+                    <div class="content">
+                        <h3>Setup & Configuration</h3>
+                        <p>Initialisation projets, Config Prisma & Neon, Setup Git & Environnement.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">13h - 20h</div>
+                    <div class="content">
+                        <h3>Backend Core & Auth</h3>
+                        <p>Routes d'authentification, Middleware JWT, Endpoints principaux, Logique métier.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">20h - 24h</div>
+                    <div class="content">
+                        <h3>Pause & Suite Backend</h3>
+                        <p>Repos conseillé ou continuation du développement backend. Tests unitaires.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">Jour 2: 8h - 16h</div>
+                    <div class="content">
+                        <h3>Frontend & Intégration</h3>
+                        <p>Pages principales, Composants React, Appels API, Gestion d'état, Routing.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">16h - 20h</div>
+                    <div class="content">
+                        <h3>Polish & Tests</h3>
+                        <p>Amélioration UI/UX, Responsive design, Gestion d'erreurs, Nettoyage du code.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">20h - 23h59</div>
+                    <div class="content">
+                        <h3>Documentation & Finition</h3>
+                        <p>README complet (installation → exécution), Seed de données, Derniers ajustements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="inscription" class="cta-section">
+        <div class="container">
+            <h2>Prêt à relever le défi ?</h2>
+            <p>Formez votre équipe de 2-3 personnes et inscrivez-vous maintenant.</p>
+            <form class="registration-form glass" id="hackathon-form" action="https://formsubmit.co/rbhimado@gmail.com" method="POST">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="Nouvelle inscription Hackathon 40H">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" style="display:none">
+                
+                <div class="form-group">
+                    <label>Nom de l'équipe</label>
+                    <input type="text" name="Nom_Equipe" id="team_name" placeholder="Ex: Les Codeurs Fous" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Choix du sujet (préférence)</label>
+                    <div class="subject-selector">
+                        <label class="subject-option green-option">
+                            <input type="radio" name="Sujet_Choisi" value="GreenCommute" required>
+                            <div class="option-card">
+                                <span class="option-icon">🚗</span>
+                                <span class="option-name">GreenCommute</span>
+                                <span class="option-desc">Covoiturage Écologique</span>
+                            </div>
+                        </label>
+                        <label class="subject-option purple-option">
+                            <input type="radio" name="Sujet_Choisi" value="MindHarbor" required>
+                            <div class="option-card">
+                                <span class="option-icon">🧠</span>
+                                <span class="option-name">MindHarbor</span>
+                                <span class="option-desc">Santé Mentale</span>
+                            </div>
+                        </label>
+                        <label class="subject-option orange-option">
+                            <input type="radio" name="Sujet_Choisi" value="LearnHub" required>
+                            <div class="option-card">
+                                <span class="option-icon">📚</span>
+                                <span class="option-name">LearnHub</span>
+                                <span class="option-desc">Apprentissage Collaboratif</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="team-members-section">
+                    <h3>Membres de l'équipe (2-6 personnes)</h3>
+                    <div id="members-container">
+                        <!-- Member 1 -->
+                        <div class="member-group">
+                            <h4>Membre 1 (Capitaine)</h4>
+                            <div class="form-row">
+                                <input type="text" name="Membre_1_Prenom" placeholder="Prénom" required>
+                                <input type="text" name="Membre_1_Nom" placeholder="Nom" required>
+                            </div>
+                            <input type="email" name="Membre_1_Email" placeholder="Email" required>
+                        </div>
+                        
+                        <!-- Member 2 -->
+                        <div class="member-group">
+                            <h4>Membre 2</h4>
+                            <div class="form-row">
+                                <input type="text" name="Membre_2_Prenom" placeholder="Prénom" required>
+                                <input type="text" name="Membre_2_Nom" placeholder="Nom" required>
+                            </div>
+                            <input type="email" name="Membre_2_Email" placeholder="Email" required>
+                        </div>
+                        
+                        <!-- Member 3 -->
+                        <div class="member-group">
+                            <h4>Membre 3</h4>
+                            <div class="form-row">
+                                <input type="text" name="Membre_3_Prenom" placeholder="Prénom">
+                                <input type="text" name="Membre_3_Nom" placeholder="Nom">
+                            </div>
+                            <input type="email" name="Membre_3_Email" placeholder="Email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="add-member-btn" class="btn-secondary" onclick="addMemberFormSubmit()">+ Ajouter un membre</button>
+                        <button type="button" id="remove-member-btn" class="btn-secondary-outline" onclick="removeMemberFormSubmit()" style="display: none;">- Retirer un membre</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Message ou questions (optionnel)</label>
+                    <textarea name="Message" id="message" rows="3" placeholder="Lien GitHub, Remarques, questions, besoins spécifiques..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-primary full-width" id="submit-btn">S'inscrire au Hackathon</button>
+                <p class="form-note">Vous recevrez une confirmation par email.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Collège de Maisonneuve. Web Services Avancés.</p>
+            <p class="quote">"Le meilleur code est celui qui fonctionne et que les autres peuvent comprendre."</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

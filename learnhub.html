@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Apprentissage Collaboratif | Hackathon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-header {
+            padding: 120px 5% 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+        }
+        .project-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--text-main); }
+        .content-section { padding: 3rem 5%; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-box {
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+        .feature-box h3 { color: var(--orange-accent); margin-bottom: 0.5rem; }
+        .pages-list {
+            list-style: none;
+            padding: 0;
+        }
+        .pages-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .bonus-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .bonus-table th, .bonus-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .bonus-table th { color: var(--orange-accent); }
+        .highlight-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--orange-accent);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-globale"></div>
+
+    <nav class="navbar">
+        <div class="logo">Hackathon<span>24H</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index.html#sujets">Sujets</a></li>
+            <li><a href="index.html#inscription" class="btn-primary">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <header class="project-header">
+        <a href="index.html#sujets" class="back-link">← Retour aux sujets</a>
+        <div class="project-icon">📚</div>
+        <h1 class="gradient-text">LearnHub</h1>
+        <h2>Plateforme d'Apprentissage Collaboratif</h2>
+        <p style="max-width: 700px; margin: 1.5rem auto; color: var(--text-muted);">
+            L'apprentissage actif (enseigner, discuter, pratiquer) est 6× plus efficace que la consommation passive. 
+            Créez une plateforme où chacun est à la fois apprenant et enseignant.
+        </p>
+    </header>
+
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Contexte</h2>
+            <p style="max-width: 900px; margin: 0 auto; color: var(--text-muted); text-align: center;">
+                La plupart des plateformes restent centrées sur la consommation passive. LearnHub permet de créer des parcours d'apprentissage, 
+                de suivre ceux des autres, et de progresser ensemble grâce au mentorat et aux groupes d'étude.
+            </p>
+
+            <h2 class="section-title" style="margin-top: 4rem;">👥 Acteurs du Système</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h3>Visiteur (non connecté)</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>Explorer catalogue de parcours</li>
+                        <li>Voir profils créateurs populaires</li>
+                        <li>S'inscrire / Se connecter</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Apprenant</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>S'inscrit à des parcours</li>
+                        <li>Complète modules, exercices, quiz</li>
+                        <li>Pose questions, participe discussions</li>
+                        <li>Rejoint groupes d'étude</li>
+                        <li>Peut devenir mentor après complétion</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Créateur</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>Tout apprenant peut créer</li>
+                        <li>Structure contenu (modules, leçons)</li>
+                        <li>Crée exercices et quiz</li>
+                        <li>Suit stats de son parcours</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Mentor</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>A complété un parcours avec succès</li>
+                        <li>Assigné à des apprenants</li>
+                        <li>Répond aux questions</li>
+                        <li>Gagne points de réputation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">📱 Fonctionnalités Détaillées</h2>
+            
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>1. Création de Parcours</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Structure :</strong> Parcours → Modules → Leçons. Chaque parcours a : titre, description, 
+                    image, catégorie, niveau (débutant/intermédiaire/avancé), durée estimée, prérequis, public cible.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Contenus leçon :</strong> Texte riche (markdown), Liens ressources externes, 
+                    Exercices pratiques, Quiz d'évaluation.
+                </p>
+                <div class="highlight-box">
+                    <strong>Exemple :</strong> Marie crée "JavaScript de zéro à héros" : 5 modules 
+                    (Fondamentaux, DOM, Async, ES6+, Projet Final). Module "Fondamentaux" = 8 leçons. 
+                    Chaque leçon a texte + 2-3 exercices + mini-quiz 5 questions.
+                </div>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>2. Exercices et Quiz</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Types :</strong> QCM (une/plusieurs réponses), Vrai/Faux, Réponse courte, 
+                    Exercices de code (si éditeur intégré), Mise en ordre, Association.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Configuration :</strong> Points attribués, Feedback bon/mauvais, Tentatives autorisées, 
+                    Indices (coût en points).
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>3. Progression et Gamification</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Suivi :</strong> % complétion par parcours, Modules débloqués/verrouillés, Points accumulés, Temps passé.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Niveaux :</strong> XP gagnés (complétion leçons + exercices), Niveaux 1-100, Titres associés.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Badges :</strong> Complétion parcours, Séries de jours (streak), Premier parcours créé, 
+                    Premier mentorat, Participation communautaire.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Classements :</strong> Top apprenants semaine/mois, Top créateurs (nb inscrits), Top mentors (réputation).
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>4. Système de Mentorat</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Devenir mentor :</strong> Compléter parcours avec score minimum (80%), S'inscrire comme mentor, 
+                    Profil avec stats et avis.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Workflow :</strong> Apprenant demande mentor → Système propose mentors disponibles → 
+                    Mentor accepte/refuse → Relation limitée dans le temps.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Interactions :</strong> Questions privées, Sessions mentorat (visio planifié), Feedback et notation mutuelle.
+                </p>
+                <div class="highlight-box">
+                    <strong>Exemple :</strong> Julie termine "JavaScript" avec 92%, devient mentor. Marc demande un mentor, 
+                    trouve Julie (4.8/5, 12 apprenants). Elle accepte, ils peuvent échanger directement.
+                </div>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>5. Groupes d'Étude</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Caractéristiques :</strong> Nom, description, parcours associé, Public/privé, Taille max, Objectifs collectifs.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Fonctionnalités :</strong> Fil de discussion, Partage ressources, Sessions d'étude planifiées, 
+                    Défis de groupe (terminer X leçons cette semaine), Tableau progression membres.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>6. Forum de Questions</h3>
+                <p style="color: var(--text-muted);">
+                    Chaque parcours a son espace discussion : Questions par leçon/module, Tags (bug, concept, exercice), 
+                    Tri (date, popularité, non résolues).
+                </p>
+                <p style="color: var(--text-muted);">
+                    Poser question, Répondre, Voter meilleures réponses, Marquer réponse acceptée, 
+                    Système de réputation (karma) basé sur votes.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>7. Tableaux de Bord</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Apprenant :</strong> Parcours en cours + progression, Prochaines leçons recommandées, 
+                    Streak actuel, Notifications, Stats (temps/XP).
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Créateur :</strong> Liste parcours créés, Stats par parcours (inscrits, complétion, notes), 
+                    Questions en attente, Revenus (si monétisation).
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>8. Système d'Avis et Notes</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Parcours :</strong> Note 5 étoiles après complétion, Commentaire, Critères détaillés (clarté, exercices, progression).
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Mentors :</strong> Note après relation, Commentaire sur expérience.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Impact :</strong> Classement dans recherches, Badge "Parcours populaire", Visibilité recommandations.
+                </p>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">📐 Règles Métier Importantes</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h3>Progression Parcours</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Leçons verrouillées ou libres</li>
+                        <li>Module complet = toutes leçons terminées</li>
+                        <li>Leçon terminée = contenu lu + exercices faits</li>
+                        <li>Score minimum configurable</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Système Points/XP</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Leçon : 10-50 XP selon durée</li>
+                        <li>Exercice réussi : 5-20 XP</li>
+                        <li>Quiz parfait : bonus XP</li>
+                        <li>Aide forum : 5 XP par réponse acceptée</li>
+                        <li>Mentorat : 20 XP par apprenant aidé</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Mentorat</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Max X apprenants actifs (ex: 5)</li>
+                        <li>Durée max relation (ex: 3 mois)</li>
+                        <li>Apprenant peut changer mentor 1×</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Publication Parcours</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Minimum 1 module et 3 leçons</li>
+                        <li>Exercices optionnels mais valorisés</li>
+                        <li>Créateur peut mettre à jour</li>
+                        <li>Suppression si aucun apprenant actif</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">🎨 Pages Minimum Attendues</h2>
+            <ul class="pages-list" style="max-width: 800px; margin: 0 auto;">
+                <li><strong>Accueil</strong> — Parcours populaires, catégories, recherche</li>
+                <li><strong>Inscription / Connexion</strong> — Formulaires avec validation</li>
+                <li><strong>Catalogue</strong> — Recherche avancée, filtres, liste parcours</li>
+                <li><strong>Détail Parcours</strong> — Description, modules, avis, bouton s'inscrire</li>
+                <li><strong>Apprentissage</strong> — Vue leçon avec contenu, exercices, navigation</li>
+                <li><strong>Tableau de bord apprenant</strong> — Progression, stats, notifications</li>
+                <li><strong>Créer un parcours</strong> — Éditeur complet avec aperçu</li>
+                <li><strong>Tableau de bord créateur</strong> — Mes parcours, statistiques</li>
+                <li><strong>Forum</strong> — Questions, réponses, recherche</li>
+                <li><strong>Groupe d'étude</strong> — Discussion, membres, événements</li>
+                <li><strong>Profil</strong> — Public (réalisations) et paramètres</li>
+                <li><strong>Mentorat</strong> — Recherche mentor, mes mentors/apprenants</li>
+                <li><strong>Administration</strong> — Stats, validation, modération</li>
+            </ul>
+
+            <h2 class="section-title" style="margin-top: 4rem;">⭐ Fonctionnalités Bonus</h2>
+            <table class="bonus-table">
+                <thead>
+                    <tr>
+                        <th>Bonus</th>
+                        <th>Points</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Éditeur de code</td>
+                        <td>+20</td>
+                        <td>Exercices de code avec exécution</td>
+                    </tr>
+                    <tr>
+                        <td>Certificats</td>
+                        <td>+10</td>
+                        <td>PDF généré à la complétion</td>
+                    </tr>
+                    <tr>
+                        <td>Export progression</td>
+                        <td>+5</td>
+                        <td>PDF/JSON du parcours apprenant</td>
+                    </tr>
+                    <tr>
+                        <td>Notifications push</td>
+                        <td>+10</td>
+                        <td>Rappels de streak, réponses</td>
+                    </tr>
+                    <tr>
+                        <td>Sessions live</td>
+                        <td>+15</td>
+                        <td>Intégration visio pour groupes</td>
+                    </tr>
+                    <tr>
+                        <td>Monétisation</td>
+                        <td>+15</td>
+                        <td>Parcours payants avec Stripe</td>
+                    </tr>
+                    <tr>
+                        <td>Parcours collaboratifs</td>
+                        <td>+10</td>
+                        <td>Plusieurs créateurs par parcours</td>
+                    </tr>
+                    <tr>
+                        <td>IA d'aide</td>
+                        <td>+15</td>
+                        <td>Suggestions basées sur erreurs</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html#inscription" class="btn-primary">S'inscrire pour ce sujet →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Collège de Maisonneuve. Web Services Avancés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

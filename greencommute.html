@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCommute - Covoiturage Écologique | Hackathon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-header {
+            padding: 120px 5% 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+        }
+        .project-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--text-main); }
+        .content-section { padding: 3rem 5%; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-box {
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+        .feature-box h3 { color: var(--green-accent); margin-bottom: 0.5rem; }
+        .actors-list, .pages-list {
+            list-style: none;
+            padding: 0;
+        }
+        .actors-list li, .pages-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .bonus-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .bonus-table th, .bonus-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .bonus-table th { color: var(--green-accent); }
+    </style>
+</head>
+<body>
+    <div class="background-globale"></div>
+
+    <nav class="navbar">
+        <div class="logo">Hackathon<span>24H</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index.html#sujets">Sujets</a></li>
+            <li><a href="index.html#inscription" class="btn-primary">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <header class="project-header">
+        <a href="index.html#sujets" class="back-link">← Retour aux sujets</a>
+        <div class="project-icon">🚗</div>
+        <h1 class="gradient-text">GreenCommute</h1>
+        <h2>Plateforme de Covoiturage Écologique</h2>
+        <p style="max-width: 700px; margin: 1.5rem auto; color: var(--text-muted);">
+            Le transport routier représente près de 30% des émissions de GES au Québec. 
+            Créez une plateforme qui met en relation conducteurs et passagers tout en valorisant l'impact environnemental de chaque trajet partagé.
+        </p>
+    </header>
+
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Contexte</h2>
+            <p style="max-width: 900px; margin: 0 auto; color: var(--text-muted); text-align: center;">
+                Un trajet partagé entre 4 personnes divise par 4 les émissions par passager. Votre mission : créer une plateforme 
+                qui ne se contente pas de connecter les gens, mais qui sensibilise aux économies de CO2 réalisées.
+            </p>
+
+            <h2 class="section-title" style="margin-top: 4rem;">👥 Acteurs du Système</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h3>Visiteur (non connecté)</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>Consulter stats globales d'impact</li>
+                        <li>Rechercher trajets (aperçu limité)</li>
+                        <li>S'inscrire / Se connecter</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Utilisateur Inscrit</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Peut agir comme <strong>Conducteur</strong> ET <strong>Passager</strong> :</p>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Gère véhicules & trajets</li>
+                        <li>Publie / Réserve des trajets</li>
+                        <li>Messagerie avec autres utilisateurs</li>
+                        <li>Laisse des avis</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Administrateur</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>Tableau de bord global</li>
+                        <li>Modération utilisateurs</li>
+                        <li>Statistiques plateforme</li>
+                        <li>Suspension de comptes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">📱 Fonctionnalités Détaillées</h2>
+            
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>1. Gestion des Véhicules</h3>
+                <p style="color: var(--text-muted);">
+                    Un conducteur peut enregistrer un ou plusieurs véhicules avec : marque, modèle, couleur, plaque, 
+                    nombre de places, consommation (L/100km ou kWh/100km), et type de carburant (essence, diesel, électrique).
+                </p>
+                <p style="color: var(--text-muted); font-style: italic; margin-top: 0.5rem;">
+                    <strong>Exemple :</strong> Marie enregistre sa Toyota Corolla 2020 (7L/100km, essence, 4 places) 
+                    et sa Tesla Model 3 (électrique, 4 places).
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>2. Publication de Trajets</h3>
+                <p style="color: var(--text-muted);">
+                    Le conducteur spécifie : départ/arrivée, date/heure, places disponibles, prix par place, 
+                    description, véhicule utilisé. Le système calcule <strong>automatiquement</strong> la distance, 
+                    durée estimée et <strong>CO2 économisé par passager</strong>.
+                </p>
+                <p style="color: var(--text-muted); font-style: italic; margin-top: 0.5rem;">
+                    <strong>Formule CO2 :</strong> (consommation × distance × facteur_carburant / 100) - (même calcul ÷ nombre_occupants)
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>3. Recherche de Trajets</h3>
+                <p style="color: var(--text-muted);">
+                    Filtres : ville départ/arrivée, date, heure, prix max, nombre de places. 
+                    Affiche : infos trajet, profil conducteur (note, nb trajets), véhicule, impact CO2.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>4. Système de Réservation</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Workflow :</strong> Passager demande → Conducteur accepte/refuse → Confirmation. 
+                    Gère les places disponibles, annulations (avec politique temporelle), et statuts des trajets.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>5. Messagerie</h3>
+                <p style="color: var(--text-muted);">
+                    Communication entre conducteur et passagers pour un trajet spécifique. 
+                    Historique conservé, indication messages non lus.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>6. Système d'Avis et Notes</h3>
+                <p style="color: var(--text-muted);">
+                    Après un trajet : note 1-5 étoiles + commentaire. Évaluation mutuelle (conducteur ↔ passagers). 
+                    Impacte le score moyen du profil.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>7. Tableau de Bord Personnel</h3>
+                <p style="color: var(--text-muted);">
+                    Stats personnelles : trajets effectués, CO2 économisé, argent économisé/gagné, 
+                    trajets à venir, demandes en attente, véhicules, conversations récentes.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>8. Impact Écologique Global</h3>
+                <p style="color: var(--text-muted);">
+                    Page d'accueil affiche : Total CO2 économisé par la communauté, nombre de trajets, 
+                    équivalents concrets (arbres plantés, km avion évités).
+                </p>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">🎨 Pages Minimum Attendues</h2>
+            <ul class="pages-list" style="max-width: 800px; margin: 0 auto;">
+                <li><strong>Accueil</strong> — Présentation, stats globales, recherche rapide</li>
+                <li><strong>Inscription / Connexion</strong> — Formulaires avec validation</li>
+                <li><strong>Recherche de trajets</strong> — Filtres, résultats, carte (bonus)</li>
+                <li><strong>Détail trajet</strong> — Toutes infos, profil conducteur, bouton réserver</li>
+                <li><strong>Publication trajet</strong> — Formulaire complet avec prévisualisation</li>
+                <li><strong>Tableau de bord</strong> — Stats perso, trajets à venir</li>
+                <li><strong>Mes trajets</strong> — Liste avec filtres (conducteur/passager)</li>
+                <li><strong>Profil public</strong> — Infos, note, avis, trajets proposés</li>
+                <li><strong>Messagerie</strong> — Liste conversations, fil discussion</li>
+                <li><strong>Administration</strong> — Stats, utilisateurs, modération</li>
+            </ul>
+
+            <h2 class="section-title" style="margin-top: 4rem;">⭐ Fonctionnalités Bonus</h2>
+            <table class="bonus-table">
+                <thead>
+                    <tr>
+                        <th>Bonus</th>
+                        <th>Points</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Carte interactive</td>
+                        <td>+10</td>
+                        <td>Affichage trajets sur carte (Leaflet, Mapbox)</td>
+                    </tr>
+                    <tr>
+                        <td>Notifications temps réel</td>
+                        <td>+15</td>
+                        <td>WebSocket pour messages et réservations</td>
+                    </tr>
+                    <tr>
+                        <td>Trajets récurrents</td>
+                        <td>+10</td>
+                        <td>Gestion complète des récurrences</td>
+                    </tr>
+                    <tr>
+                        <td>Routes favorites</td>
+                        <td>+5</td>
+                        <td>Sauvegarder recherches fréquentes</td>
+                    </tr>
+                    <tr>
+                        <td>Vérification identité</td>
+                        <td>+5</td>
+                        <td>Upload pièce d'identité pour badge "vérifié"</td>
+                    </tr>
+                    <tr>
+                        <td>Mode sombre</td>
+                        <td>+3</td>
+                        <td>Thème alternatif</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html#inscription" class="btn-primary">S'inscrire pour ce sujet →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Collège de Maisonneuve. Web Services Avancés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

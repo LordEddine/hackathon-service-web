@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindHarbor - Soutien Santé Mentale | Hackathon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-header {
+            padding: 120px 5% 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05));
+        }
+        .project-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--text-main); }
+        .content-section { padding: 3rem 5%; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-box {
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+        .feature-box h3 { color: var(--purple-accent); margin-bottom: 0.5rem; }
+        .warning-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid var(--purple-accent);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        .warning-box h3 { color: var(--purple-accent); }
+        .pages-list {
+            list-style: none;
+            padding: 0;
+        }
+        .pages-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .bonus-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .bonus-table th, .bonus-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .bonus-table th { color: var(--purple-accent); }
+    </style>
+</head>
+<body>
+    <div class="background-globale"></div>
+
+    <nav class="navbar">
+        <div class="logo">Hackathon<span>24H</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="index.html#sujets">Sujets</a></li>
+            <li><a href="index.html#inscription" class="btn-primary">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <header class="project-header">
+        <a href="index.html#sujets" class="back-link">← Retour aux sujets</a>
+        <div class="project-icon">🧠</div>
+        <h1 class="gradient-text">MindHarbor</h1>
+        <h2>Plateforme de Soutien en Santé Mentale</h2>
+        <p style="max-width: 700px; margin: 1.5rem auto; color: var(--text-muted);">
+            1 Canadien sur 5 vivra un problème de santé mentale au cours de sa vie. Créez une plateforme qui 
+            démocratise les outils de suivi du bien-être et crée des ponts vers l'aide appropriée.
+        </p>
+    </header>
+
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Contexte</h2>
+            <p style="max-width: 900px; margin: 0 auto; color: var(--text-muted); text-align: center;">
+                L'accès aux ressources en santé mentale reste difficile : listes d'attente, coûts élevés, stigmatisation. 
+                MindHarbor combine le suivi personnel du bien-être avec l'accès à une communauté de soutien et à des ressources professionnelles.
+            </p>
+
+            <div class="warning-box">
+                <h3>🔒 Confidentialité & Sensibilité</h3>
+                <p style="color: var(--text-muted);">
+                    Ce sujet implique des données sensibles. Votre conception doit refléter cette réalité :
+                </p>
+                <ul style="color: var(--text-muted); list-style-position: inside;">
+                    <li>Les données du journal sont strictement privées (jamais partagées)</li>
+                    <li>Statistiques globales anonymisées</li>
+                    <li>L'utilisateur peut exporter ou supprimer ses données</li>
+                    <li>Ressources d'aide d'urgence toujours accessibles</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">👥 Acteurs du Système</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h3>Visiteur (non connecté)</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>Consulter ressources publiques</li>
+                        <li>Voir liste des groupes de soutien</li>
+                        <li>S'inscrire / Se connecter</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Utilisateur Standard</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Journal de bien-être quotidien</li>
+                        <li>Analyse tendances personnelles</li>
+                        <li>Accès ressources & exercices</li>
+                        <li>Rejoint groupes de soutien</li>
+                        <li>Badges et gamification</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Modérateur de Groupe</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>Gère membres du groupe</li>
+                        <li>Modère discussions</li>
+                        <li>Organise événements</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Professionnel Vérifié</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted);">
+                        <li>Profil avec qualifications</li>
+                        <li>Crée groupes officiels</li>
+                        <li>Publie ressources validées</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">📱 Fonctionnalités Détaillées</h2>
+            
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>1. Journal de Bien-être</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Entrée quotidienne comprenant :</strong> Humeur générale (échelle), Niveau d'énergie, 
+                    Qualité du sommeil, Niveau d'anxiété/stress, Activités réalisées, Événements marquants, Gratitudes.
+                </p>
+                <p style="color: var(--text-muted); font-style: italic; margin-top: 0.5rem;">
+                    <strong>Exemple :</strong> Thomas remplit son journal : humeur 3/5, énergie 2/5, sommeil 4/5, 
+                    anxiété 4/5 (journée stressante). Il note 30 min de marche et écrit en gratitude : "Bon repas avec ma sœur".
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>2. Analyse et Tendances</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Visualisations :</strong> Graphique d'évolution humeur, Corrélations entre facteurs 
+                    (exercice vs humeur), Identification jours difficiles récurrents, Moyenne et tendance.
+                </p>
+                <p style="color: var(--text-muted); font-style: italic; margin-top: 0.5rem;">
+                    <strong>Insights automatiques :</strong> "Votre humeur est 20% meilleure les jours avec exercice" 
+                    ou "Votre anxiété a diminué de 15% ce mois-ci".
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>3. Ressources et Exercices</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Types :</strong> Articles éducatifs, Exercices guidés (respiration, méditation), 
+                    Fiches pratiques, Vidéos/audio.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Organisation :</strong> Catégories thématiques (anxiété, sommeil, relations), 
+                    Système de favoris, Ressources suggérées basées sur le journal.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>4. Groupes de Soutien</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Caractéristiques :</strong> Thématique définie (anxiété sociale, deuil, burnout), 
+                    Public ou privé, Règles de communauté, Modérateur(s).
+                </p>
+                  <p style="color: var(--text-muted);">
+                    <strong>Fonctionnalités :</strong> Fil de discussion, Événements de groupe, 
+                    Système de signalement, Liste membres.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>5. Messagerie Privée</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Options de confidentialité :</strong> Personne, Membres de mes groupes, Tout le monde.
+                </p>
+                <p style="color: var(--text-muted);">
+                    Conversations privées, Indicateur de lecture, Possibilité de bloquer.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>6. Événements et Défis</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Événements :</strong> Créés par modérateurs, Date/heure/lien visio, Liste participants, Rappels.
+                </p>
+                <p style="color: var(--text-muted);">
+                    <strong>Défis collectifs :</strong> Objectifs durée définie (7 jours méditation, 30 jours gratitude), 
+                    Suivi progression, Badges à la fin.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>7. Profils et Confidentialité</h3>
+                <p style="color: var(--text-muted);">
+                    <strong>Niveaux :</strong> Profil public, Profil groupe (visible dans groupes partagés), 
+                    Profil privé (participation anonyme).
+                </p>
+                <p style="color: var(--text-muted);">
+                    Contrôle total sur : pseudonyme/nom, avatar, bio, groupes visibles, statistiques.
+                </p>
+            </div>
+
+            <div class="feature-box" style="margin-bottom: 2rem;">
+                <h3>8. Badges et Gamification Bienveillante</h3>
+                <p style="color: var(--text-muted);">
+                    Sans créer de pression : Régularité journal (7/30/100 jours), Participation groupes, 
+                    Exercices complétés, Défis réussis. Badges discrets et optionnels.
+                </p>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">📐 Règles Métier Importantes</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <h3>Entrées de Journal</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Une entrée par jour (modifiable jusqu'à minuit)</li>
+                        <li>Données passées non modifiables (intégrité)</li>
+                        <li>Option plusieurs entrées → moyenne journée</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Groupes</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Groupe privé → approbation modérateur</li>
+                        <li>Créateur = modérateur automatique</li>
+                        <li>Minimum un modérateur actif</li>
+                    </ul>
+                </div>
+                <div class="feature-box">
+                    <h3>Contenu Sensible</h3>
+                    <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.9rem;">
+                        <li>Signalement avec catégories</li>
+                        <li>Contenus "inquiétants" → alerte admin</li>
+                        <li>Ressources d'urgence toujours visibles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">🎨 Pages Minimum Attendues</h2>
+            <ul class="pages-list" style="max-width: 800px; margin: 0 auto;">
+                <li><strong>Accueil</strong> — Présentation, aperçu groupes publics, ressources</li>
+                <li><strong>Inscription / Connexion</strong> — Formulaires sécurisés</li>
+                <li><strong>Tableau de bord</strong> — Hub personnel avec résumé et suggestions</li>
+                <li><strong>Journal</strong> — Formulaire d'entrée + historique + graphiques</li>
+                <li><strong>Mes tendances</strong> — Analyses et visualisations détaillées</li>
+                <li><strong>Ressources</strong> — Bibliothèque avec filtres et recherche</li>
+                <li><strong>Groupes</strong> — Liste, recherche, mes groupes</li>
+                <li><strong>Détail groupe</strong> — Fil discussion, membres, événements</li>
+                <li><strong>Profil</strong> — Mon profil + paramètres confidentialité</li>
+                <li><strong>Messagerie</strong> — Conversations privées</li>
+                <li><strong>Administration</strong> — Stats, validation, modération</li>
+            </ul>
+
+            <h2 class="section-title" style="margin-top: 4rem;">⭐ Fonctionnalités Bonus</h2>
+            <table class="bonus-table">
+                <thead>
+                    <tr>
+                        <th>Bonus</th>
+                        <th>Points</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rappels personnalisables</td>
+                        <td>+5</td>
+                        <td>Notifications pour journal quotidien</td>
+                    </tr>
+                    <tr>
+                        <td>Mode hors-ligne</td>
+                        <td>+10</td>
+                        <td>Journal accessible sans connexion</td>
+                    </tr>
+                    <tr>
+                        <td>Profils professionnels</td>
+                        <td>+15</td>
+                        <td>Annuaire avec vérification</td>
+                    </tr>
+                    <tr>
+                        <td>Méditations guidées</td>
+                        <td>+10</td>
+                        <td>Lecteur audio intégré</td>
+                    </tr>
+                    <tr>
+                        <td>Export des données</td>
+                        <td>+5</td>
+                        <td>PDF/CSV du journal et stats</td>
+                    </tr>
+                    <tr>
+                        <td>Défis gamifiés</td>
+                        <td>+10</td>
+                        <td>Système complet de défis collectifs</td>
+                    </tr>
+                    <tr>
+                        <td>Chat temps réel</td>
+                        <td>+15</td>
+                        <td>Messages instantanés WebSocket</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html#inscription" class="btn-primary">S'inscrire pour ce sujet →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Collège de Maisonneuve. Web Services Avancés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
